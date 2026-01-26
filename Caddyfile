@@ -1,0 +1,10 @@
+:80 {
+    # Carpeta donde estará tu código PHP dentro del contenedor
+    root * /var/www/html
+    
+    # Indica que las peticiones .php se envíen al servicio 'php' en el puerto 9000
+    php_fastcgi php:9000
+    
+    # Permite servir archivos estáticos (CSS, JS, imágenes)
+    file_server
+}
