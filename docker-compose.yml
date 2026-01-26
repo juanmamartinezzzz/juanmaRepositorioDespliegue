@@ -1,0 +1,17 @@
+services:
+  # Servicio de PHP
+  php:
+    build: ./php
+    volumes:
+      - ./src:/var/www/html
+
+  # Servicio de Servidor Web (Caddy)
+  caddy:
+    image: caddy:latest
+    ports:
+      - "80:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./src:/var/www/html
+    depends_on:
+      - php
